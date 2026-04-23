@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  train:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    volumes:
+      - ../data:/app/data
+      - ../models:/app/models
+      - ../outputs:/app/outputs
+      - ../logs:/app/logs
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python src/main.py
+
+  jupyter:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8888:8888"
+    volumes:
+      - ..:/app
+    command: jupyter notebook --ip=0.0.0.0 --no-browser --allow-root

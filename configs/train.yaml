@@ -1,0 +1,31 @@
+# Training configuration
+training:
+  batch_size: 32
+  epochs: 10
+  learning_rate: 0.001
+  optimizer: adam
+  scheduler: cosine
+  early_stopping_patience: 5
+  seed: 42
+
+model:
+  name: resnet50
+  num_classes: 10
+  dropout: 0.2
+  pretrained: true
+
+data:
+  train_path: data/processed/train
+  val_path: data/processed/val
+  test_path: data/processed/test
+  num_workers: 4
+  pin_memory: true
+
+logging:
+  use_wandb: false
+  use_mlflow: false
+  log_interval: 100
+
+paths:
+  output_dir: outputs
+  checkpoint_dir: models/checkpoints
